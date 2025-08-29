@@ -1,25 +1,47 @@
-import "../styles/CardStyle.css";
+import "../styles/CardComponent.css";
+import { getTypeColor } from "../utils/typeColors";
 
-export default function CardComponent({ id, name, sprite }) {
+const CardComponent = ({ id, name, sprite, types, isFavorite, onToggleFavorite }) => {
   return (
     <div className="pokemon-card">
       <div className="pokemon-header">
-        <h3><b>#{id}</b> {name}</h3>
+        <div className="pokemon-id-name">
+          <b>#{id}</b> {name}
+        </div>
+        <div className="pokemon-types-section">
+          <span className="type-label">Tipo:</span>
+          {types.map((type, index) => (
+            <span
+              key={index}
+              className="pokemon-type-badge"
+              style={{ backgroundColor: getTypeColor(type) }}
+            >
+              {type}
+            </span>
+          ))}
+        </div>
       </div>
-
-      <div className="pokemon-image">
+      <div className="pokemon-image-container">
         {sprite ? (
-          <img src={sprite} alt={`Pokémon ${name}`} />
+          <img
+            src={sprite}
+            alt={`Pokémon ${name}`}
+            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/96x96/e5e7eb/4b5563?text=No+Img"; }}
+          />
         ) : (
           <p>Imagen no encontrada</p>
         )}
+        <button
+          className={`favorite-button ${isFavorite ? 'active' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite(id);
+          }}
+        >
+          {isFavorite ? '❤️' : '🤍'}
+        </button>
       </div>
-
-      <section className="pokemon-info">
-        <p><b>Tipo:</b> Grass / Poison</p>
-        <p><b>Altura:</b> 1.0 m</p>
-        <p><b>Peso:</b> 13.0 kg</p>
-      </section>
     </div>
   );
-}
+};
+export default CardComponent;
