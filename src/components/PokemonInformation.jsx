@@ -31,9 +31,8 @@ const PokemonInformation = ({ pokemon, isFavorite, onToggleFavorite }) => {
       <div className="pokemon-info-image-container">
         <img
           src={pokemon.sprite}
-          alt={pokemon.name}
+          alt={`Pokemon ${pokemon.name}`}
           className="pokemon-info-image"
-          onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/96x96/e5e7eb/4b5563?text=No+Img"; }}
         />
       </div>
       <div className="pokemon-info-details">

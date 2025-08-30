@@ -55,7 +55,7 @@ const PokedexPage = () => {
 
   return (
     <section className="pokedex">
-      <h1>Pokédex</h1>
+      <h1>Pokedex</h1>
 
       <SearchPokemonComponent
         pokemonDetails={pokemonDetails}

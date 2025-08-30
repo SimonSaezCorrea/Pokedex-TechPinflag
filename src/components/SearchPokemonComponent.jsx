@@ -34,6 +34,7 @@ const SearchPokemonComponent = ({
   
   const handleReset = () => {
     setSearchTerm("");
+    setShowFavorites(false);
     setFilteredPokemon(pokemonDetails);
   };
 
@@ -51,7 +52,7 @@ const SearchPokemonComponent = ({
     <div className="search-bar-container">
       <input
         type="text"
-        placeholder="Buscar Pokémon..."
+        placeholder="Buscar Pokemon..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         onKeyPress={handleKeyPress}

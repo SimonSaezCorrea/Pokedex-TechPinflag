@@ -25,8 +25,7 @@ const CardComponent = ({ id, name, sprite, types, isFavorite, onToggleFavorite }
         {sprite ? (
           <img
             src={sprite}
-            alt={`Pokémon ${name}`}
-            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/96x96/e5e7eb/4b5563?text=No+Img"; }}
+            alt={`Pokemon ${name}`}
           />
         ) : (
           <p>Imagen no encontrada</p>
