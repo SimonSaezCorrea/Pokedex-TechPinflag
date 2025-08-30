@@ -44,4 +44,9 @@ const getPokemonDetails = async (url) => {
   }
 };
 
-export { getAllPokemonList, getPokemonDetails };
+const getFavoritePokemons = async (favorites) => {
+  const favoritePokemons = await Promise.all(favorites.map((id) => getPokemonDetails(`${API_URL}/${id}`)));
+  return favoritePokemons.sort((a, b) => a.id - b.id);
+};
+
+export { getAllPokemonList, getPokemonDetails, getFavoritePokemons };

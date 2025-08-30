@@ -51,7 +51,9 @@ body {
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
 }
 
-.search-button, .clear-button, .favorite-filter-button {
+.search-button,
+.clear-button,
+.favorite-filter-button {
   padding: 0.5rem 1rem;
   border-radius: 9999px;
   font-weight: 600;
@@ -91,7 +93,6 @@ body {
   background-color: #ef4444;
   color: white;
 }
-
 
 .pokedex-grid {
   display: grid;

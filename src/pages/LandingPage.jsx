@@ -1,19 +1,16 @@
-import { useNavigate } from "react-router"
-import "../styles/LandingPage.css"
+import { useNavigate } from "react-router";
+import "../styles/LandingPage.css";
 
-export default function LandingPage () {
+export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
     <div className="landing-page-container">
       <div className="landing-page-hero">
         <h1 className="hero-title">¡Bienvenido al mundo Pokémon!</h1>
-        <p className="hero-subtitle">
-          Explora la enciclopedia completa de todos los Pokémon. Busca, descubre
-          y guarda a tus favoritos.
-        </p>
+        <p className="hero-subtitle">Explora la enciclopedia completa de todos los Pokémon. Busca, descubre y guarda a tus favoritos.</p>
         <div className="button-group">
-          <button className="cta-button" onClick={() => navigate('/pokedex')}>
+          <button className="cta-button" onClick={() => navigate("/pokedex")}>
             START
           </button>
         </div>
@@ -21,23 +18,15 @@ export default function LandingPage () {
       <div className="landing-page-content">
         <div className="content-card">
           <h2 className="content-title">Descubre</h2>
-          <p>
-            Encuentra información detallada sobre cada Pokémon, sus tipos, habilidades y más.
-          </p>
+          <p>Encuentra información detallada sobre cada Pokémon, sus tipos, habilidades y más.</p>
         </div>
         <div className="content-card">
           <h2 className="content-title">Colecciona</h2>
-          <p>
-            Usa la función de favoritos para marcar y organizar a tus Pokémon
-            preferidos.
-          </p>
+          <p>Usa la función de favoritos para marcar y organizar a tus Pokémon preferidos.</p>
         </div>
         <div className="content-card">
           <h2 className="content-title">Aprende</h2>
-          <p>
-            Conoce la historia y el lore de tus personajes favoritos del mundo
-            Pokémon.
-          </p>
+          <p>Conoce la historia y el lore de tus personajes favoritos del mundo Pokémon.</p>
         </div>
       </div>
     </div>

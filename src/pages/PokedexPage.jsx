@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { usePokemones } from "../hooks/usePokemones";
+import { getFavoritePokemons } from "../services/Pokemon";
 
 import CardComponent from "../components/CardComponent";
 import SearchPokemonComponent from "../components/SearchPokemonComponent";
@@ -9,28 +10,29 @@ import PokemonInformation from "../components/PokemonInformation";
 import "../styles/PokedexPage.css";
 
 const PokedexPage = () => {
-  const { pokemonDetails, pokemonNames, loading, loadMorePokemon, hasMore, loadInitialPokemon } = usePokemones();
+  const [favorites, setFavorites] = useState(() => {
+    const storedFavorites = JSON.parse(localStorage.getItem("pokemonFavorites")) || [];
+    return storedFavorites;
+  });
+  const { pokemonDetails, pokemonNames, loading, loadMorePokemon, hasMore, loadInitialPokemon } = usePokemones(favorites);
   const [openModal, setOpenModal] = useState(false);
   const [selectedPokemon, setSelectedPokemon] = useState(null);
 
-  const [favorites, setFavorites] = useState(() => {
-    const storedFavorites = JSON.parse(localStorage.getItem('pokemonFavorites')) || [];
-    return storedFavorites;
-  });
+  
   const [showFavorites, setShowFavorites] = useState(false);
   const [filteredPokemon, setFilteredPokemon] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem('pokemonFavorites', JSON.stringify(favorites));
+    localStorage.setItem("pokemonFavorites", JSON.stringify(favorites));
   }, [favorites]);
 
   useEffect(() => {
     if (showFavorites) {
-      setFilteredPokemon(pokemonDetails.filter(p => favorites.includes(p.id)));
+      getFavoritePokemons(favorites).then(setFilteredPokemon);
     } else {
       setFilteredPokemon(pokemonDetails);
     }
-  }, [showFavorites, favorites, pokemonDetails]);
+  }, [showFavorites, pokemonDetails]);
 
   const handleLoadMore = async () => {
     await loadMorePokemon();
@@ -42,9 +44,9 @@ const PokedexPage = () => {
   };
 
   const handleToggleFavorite = (pokemonId) => {
-    setFavorites(prevFavorites => {
+    setFavorites((prevFavorites) => {
       if (prevFavorites.includes(pokemonId)) {
-        return prevFavorites.filter(id => id !== pokemonId);
+        return prevFavorites.filter((id) => id !== pokemonId);
       } else {
         return [...prevFavorites, pokemonId];
       }
@@ -55,10 +57,10 @@ const PokedexPage = () => {
     <section className="pokedex">
       <h1>Pokédex</h1>
 
-      <SearchPokemonComponent 
-        pokemonDetails={pokemonDetails} 
-        setFilteredPokemon={setFilteredPokemon} 
-        pokemonNames={pokemonNames} 
+      <SearchPokemonComponent
+        pokemonDetails={pokemonDetails}
+        setFilteredPokemon={setFilteredPokemon}
+        pokemonNames={pokemonNames}
         loadInitialPokemon={loadInitialPokemon}
         showFavorites={showFavorites}
         setShowFavorites={setShowFavorites}
@@ -102,14 +104,10 @@ const PokedexPage = () => {
           </button>
         )}
       </div>
-      
+
       {openModal && (
         <Modal onClose={() => setOpenModal(false)}>
-          <PokemonInformation 
-            pokemon={selectedPokemon} 
-            isFavorite={favorites.includes(selectedPokemon?.id)}
-            onToggleFavorite={handleToggleFavorite}
-          />
+          <PokemonInformation pokemon={selectedPokemon} isFavorite={favorites.includes(selectedPokemon?.id)} onToggleFavorite={handleToggleFavorite} />
         </Modal>
       )}
     </section>
